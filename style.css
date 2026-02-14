@@ -1,0 +1,238 @@
+body{
+  background: linear-gradient(135deg,hsl(0, 100%, 96%),#f8e3e1);
+  overflow:hidden;
+  font-family: Arial;
+}
+
+#box{
+  position:absolute;
+  width:800px;
+  height:600px;
+  background:#f5e0e4 ;
+  border-radius:25px;
+  box-shadow:0 0 40px rgba(255,0,120,0.4);
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-45%) scale(0.9);
+  opacity:0;
+  transition: all 1.2s ease;
+  overflow:hidden;
+}
+
+#box{
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-45%) scale(0.9);
+}
+
+/* Corazón inicial */
+#startContainer{
+  position:absolute;
+  top:245px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:15px;
+  cursor:pointer;
+  z-index:10;
+  animation:beat 1s infinite;
+}
+
+#startHeart{
+  font-size:80px;
+  color:#ff0000;
+}
+
+#startText{
+  font-size:40px;
+  color:#000000;
+  font-weight:bold;
+}
+
+
+
+@keyframes beat{
+  0%,100%{transform:translateX(-50%) scale(1);}
+  50%{transform:translateX(-50%) scale(1.2);}
+}
+
+/* Bolita */
+#ball{
+  width:20px;
+  height:20px;
+  background:#ff1493;
+  border-radius:50%;
+  position:absolute;
+  display:none;
+  z-index:10;
+}
+
+/* Línea */
+#line{
+  position:absolute;
+  width: 750px;                /* ancho más pequeño */
+  height: 4px;
+  background: #994c18;
+  bottom: 50px;
+  left: 50%;                   /* centrado horizontal */
+  transform: translateX(-50%);
+  display: none;
+  border-radius: 2px;          /* opcional, bordes redonditos */
+}
+
+
+/* Canvas */
+#treeCanvas{
+  position:absolute;
+  bottom:50px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+
+/* Texto */
+#text{
+  position:absolute;
+  left:60px;
+  top:60px;
+  width:340px;
+
+  font-size:18px;
+  color:#5a2a2a;
+  line-height:1.9;
+
+  white-space:pre-wrap;   /* 👈 ESTE es el correcto */
+  opacity:0;
+}
+
+
+
+
+#counter{
+  position:absolute;
+  left:60px;     /* ⬅ más a la izquierda */
+  top:540px;     /* ⬆ sube / baja el tiempo */
+  
+  font-size:18px;
+  color:#7a3a3a;
+  opacity:0;     /* empieza oculto */
+}
+
+
+
+.catPhoto{
+  width:220px;
+  border-radius:25px;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+#valentineCard h2{
+  color:#c2185b;
+  font-size:26px;
+}
+
+#valentineCard p{
+  color:#7a1c3a;
+}
+
+.buttons{
+  display:flex;
+  gap:20px;
+  margin-top:20px;
+}
+
+button{
+  border:none;
+  padding:14px 28px;
+  font-size:18px;
+  border-radius:25px;
+  cursor:pointer;
+  transition:all .3s ease;
+}
+
+#yesBtn{
+  background:#ff4081;
+  color:white;
+}
+
+#noBtn{
+  background:#f79fab;
+}
+
+.galeria {
+  display: none;
+}
+
+.cardBox {
+  background: #ffb6c1(255, 255, 255, 0.85);
+  padding: 25px 35px;
+  border-radius: 25px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.4);
+  display: inline-block;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+.rose {
+  position: fixed;
+  top: -40px;
+  font-size: 28px;
+  animation: fall linear infinite;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+
+.treeBox {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  width: 700px;
+  height: 500px;
+
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: 35px;
+  box-shadow: 0 20px 60px rgba(255, 0, 100, 0.3);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255,255,255,0.4);
+  padding: 20px;
+
+  transition: 0.8s ease;
+}
+
+#valentineCard {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg,#ffe4e1,#ffb6c1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px; 
+  z-index: 999;
+  text-align: center;
+  padding: 15px; 
+  max-width: 900px; 
+  max-height: 700px; /* límite de alto */
+  width: 100%; /* opcional: ancho relativo */
+  margin: auto; 
+  border-radius: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.2);
+  overflow-y: auto; /* agrega scroll si el contenido es muy alto */
+}
+

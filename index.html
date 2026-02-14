@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+
+<head>
+<meta charset="UTF-8">
+<title>Árbol Corazón 💖</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="galeria">
+  <img src="imagen1.jpg">
+  <img src="imagen2.jpg">
+  <img src="imagen3.jpg">
+  <img src="imagen4.jpg">
+  <img src="imagen5.jpg">
+</div>
+
+<div id="valentineCard" class="cardBox">
+  <img id="catImg" src="imagen1.jpg" class="catPhoto">
+
+  <h2>¿Quieres ser mi San Valentín? 🥺👉👈</h2>
+  <p>Prometo hacerte muy feliz ❤️</p>
+
+  <div class="buttons">
+    <button id="yesBtn">Sí 🥰</button>
+    <button id="noBtn">No ☹️</button>
+  </div>
+</div>
+
+<div id="box" class="treeBox">
+
+  <div id="startContainer">
+    <span id="startHeart">❤</span>
+    <span id="startText">San Valentín</span>
+  </div>
+
+  <div id="ball"></div>
+  <div id="line"></div>
+
+  <canvas id="treeCanvas"></canvas>
+
+  <div id="text"></div>
+  <div id="counter"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+  // Crear el audio
+  const music = new Audio("musica.mp3"); // Pon aquí el nombre de tu archivo de música
+  music.loop = true; // Repetir infinitamente
+
+  // Intentar reproducir al cargar
+  window.addEventListener('load', () => {
+    const playPromise = music.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // Si el navegador bloquea autoplay, reproducir al tocar/clickear en cualquier parte
+        const startMusic = () => {
+          music.play();
+          window.removeEventListener('click', startMusic);
+          window.removeEventListener('touchstart', startMusic);
+        };
+        window.addEventListener('click', startMusic);
+        window.addEventListener('touchstart', startMusic);
+      });
+    }
+  });
+</script>
+
+
+</body>
+</html>
